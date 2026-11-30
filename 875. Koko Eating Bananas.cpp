@@ -35,3 +35,47 @@ public:
         return low;
     }
 };
+
+
+// Approach : 2
+class Solution {
+private:
+    bool canEatAll(vector<int>& piles, int rate, int target) {
+        long long actualHours = 0;
+
+        for(int &x : piles) {
+            // Calculate hours required to finish the current pile
+            actualHours += x / rate;
+
+            // Extra hour required for remaining bananas
+            if(x % rate != 0) {
+                actualHours++;
+            }
+        }
+
+        return actualHours <= target;
+    }
+
+public:
+    int minEatingSpeed(vector<int>& piles, int h) {
+        // Minimum and maximum possible eating speeds
+        int l = 1;
+        int r = *max_element(begin(piles), end(piles));
+
+        // Binary search on possible eating speeds
+        while(l < r) {
+            int mid = l + (r - l) / 2;
+
+            if(canEatAll(piles, mid, h)) {
+                // Valid speed, try finding a smaller one
+                r = mid;
+            }
+            else {
+                // Current speed is insufficient, increase it
+                l = mid + 1;
+            }
+        }
+
+        return l;  // Minimum feasible eating speed
+    }
+};
