@@ -100,3 +100,11 @@ public:
         return ans;
     }
 };
+
+// for Understanding
+// 1. s[i] == s[j] - The first and last characters must be equal. Otherwise, the substring cannot be a palindrome.
+
+// 2. j - i <= 1 - Handles substrings of length 1 or 2. For these cases, we don't need to check the inner substring.
+
+// 3. dp[i+1][j-1] - For substrings of length 3 or more, check whether the inner substring is already a palindrome.
+
