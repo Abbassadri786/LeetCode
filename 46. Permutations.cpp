@@ -1,72 +1,38 @@
 class Solution {
-private:
-    void permutations(vector<int>& tmp, vector<bool>& visited,
-                      vector<vector<int>>& ans, vector<int>& nums) {
+public:
+    int n;
+    void solve(vector<bool>& visited, vector<int>& nums, vector<int>& curr, vector<vector<int>>& ans) {
 
-        // Base case: one full permutation formed
-        if(tmp.size() == nums.size()){
-            ans.push_back(tmp);
+        // Base case: a complete permutation is formed
+        if(curr.size() == n) {
+            ans.push_back(curr);
             return;
         }
 
-        // Try placing each unused number at current position
-        for(int i = 0; i < nums.size(); i++){
-
-            // Skip numbers already used in current permutation
-            if(!visited[i]){
-
-                // Choose the number
-                tmp.push_back(nums[i]);
+        for(int i = 0; i < n; i++) {
+            if(!visited[i]) {
                 visited[i] = true;
+                curr.push_back(nums[i]);
 
-                // Recurse to fill the next position
-                permutations(tmp, visited, ans, nums);
+                // Explore permutations with the current choice
+                solve(visited, nums, curr, ans);
 
-                // Backtrack: undo the choice
-                tmp.pop_back();
+                // Backtrack: undo the choice for other permutations
                 visited[i] = false;
+                curr.pop_back();
             }
         }
     }
 
-public:
     vector<vector<int>> permute(vector<int>& nums) {
-        int n = nums.size();
+        n = nums.size();
         vector<vector<int>> ans;
-        vector<int> tmp;
+        vector<int> curr;
 
-        // Keeps track of which elements are already used
+        // Track elements used in the current permutation
         vector<bool> visited(n, false);
 
-        permutations(tmp, visited, ans, nums);
-        return ans;
-    }
-};
-
-
-
-//Approach 2: w/o using extra space, swapping of elements
-class Solution {
-public:
-    void solve(vector<int> nums, vector<vector<int>> &ans, int index){
-        if(index >= nums.size()){
-            ans.push_back(nums);
-            return;
-        }
-
-        for(int i = index; i < nums.size(); i++){
-            swap(nums[index], nums[i]);
-            solve(nums, ans, index + 1);
-
-            //Backtracking
-            swap(nums[index], nums[i]);
-        }
-    }
-    vector<vector<int>> permute(vector<int>& nums) {
-        int index = 0;
-        vector<vector<int>> ans;
-        solve(nums, ans, index);
-
+        solve(visited, nums, curr, ans);
         return ans;
     }
 };
