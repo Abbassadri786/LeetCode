@@ -1,23 +1,30 @@
 class Solution {
 public:
     string reverseWords(string s) {
-        string res = "";
         int n = s.length();
-        int i=0;
+        reverse(s.begin(), s.end());
+        int l = 0, r = 0;
+        int i = 0;
+
         while(i < n){
-            while(i<n && s[i] == ' '){
-                i++;
+            // Skip extra spaces
+            while(s[i] != ' ' && i < n){
+                s[r++] = s[i++];
             }
-            if(i>=n) break;
-            int j= i+1;
-            while(j < n && s[j] != ' '){
-                j++;
+            // Copy the current word to its correct position
+            if(l < r){
+                // Reverse the current word to restore its original order
+                reverse(s.begin() + l, s.begin() + r);
+                // Add a space only if there is room
+                s[r] = ' ';
+                r++;
+
+                l = r;
             }
-            string sub = s.substr(i, j-i);
-            if(!res.length()) res = sub;
-            else res = sub + " " + res;
-            i = j+1;
+            i++;
         }
-        return res; 
+
+        s = s.substr(0, r-1);
+        return s;
     }
 };
