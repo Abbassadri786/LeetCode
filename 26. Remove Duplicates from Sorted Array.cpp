@@ -23,19 +23,17 @@ public:
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-        int j = 0, n = nums.size();
-        if(n == 0 || n == 1){
-            return n;
-        }
-        
-        for(int i = 0; i < n-1; i++){
-            if(nums[i] != nums[i+1]){
-                nums[j++] = nums[i];
+        int n = nums.size();
+        int i = 0;
+        int j = 1;
+
+        while(j < n){
+            if(nums[i] != nums[j]){
+                swap(nums[i+1], nums[j]);
+                i++;
             }
+            j++;
         }
-      // Handle the Last element also a case if there is only 1 kind of repeated element in the array 
-        nums[j++] = nums[n-1];
-        return j;
-        
+        return i+1;
     }
 };
