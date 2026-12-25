@@ -43,8 +43,63 @@ public:
     }
 };
 
-// Approach 2: force propagation simulation. When a domino falls to the right (R), it exerts a decreasing force on the dominoes to its right. Similarly, a left-falling domino (L) pushes to the left. Neutral dominoes (.) can be affected by both sides. If both sides exert equal force, the domino remains upright.
+// Approach 2: Using 2 vectors taking extra space
+class Solution {
+public:
+    string pushDominoes(string dominoes) {
+        int n = dominoes.size();
 
+        vector<int> leftClosestR(n);
+        vector<int> rightClosestL(n);
+
+        //Move left to right to find leftClosestR
+        for(int i=0; i<n; i++){
+            if(dominoes[i] == 'R'){
+                leftClosestR[i] = i; // R push starts from here
+            }
+            else if(dominoes[i] == '.'){
+                leftClosestR[i] = i > 0 ? leftClosestR[i-1] : -1;
+            }else{
+                leftClosestR[i] = -1;
+            }
+        }
+
+        // Move right to left to find riightClosestL
+        for(int i=n-1; i>=0; i--){
+            if(dominoes[i] == 'L'){
+                rightClosestL[i] = i; // L push starts from here
+            }
+            else if(dominoes[i] == '.'){
+                rightClosestL[i] = i < n-1 ? rightClosestL[i+1] : -1;
+            }else{
+                rightClosestL[i] = -1;
+            }
+        }
+        string res(n, ' '); // create a string of length n having each character as space ' '
+        for(int i=0; i<n; i++){
+            int distRightL = abs(i - rightClosestL[i]);
+            int distLeftR = abs(i - leftClosestR[i]);
+
+            if(rightClosestL[i] == leftClosestR[i]){
+                res[i] = '.';
+            }
+            else if(leftClosestR[i] == -1){
+                res[i] = 'L';
+            }
+            else if(rightClosestL[i] == -1){
+                res[i] = 'R';
+            }
+            else if(distRightL == distLeftR){
+                res[i] = '.';
+            }else{
+                res[i] = distRightL < distLeftR ? 'L' : 'R';
+            }
+        }
+
+        return res;
+    }
+};
+// Approach 3: force propagation simulation. When a domino falls to the right (R), it exerts a decreasing force on the dominoes to its right. Similarly, a left-falling domino (L) pushes to the left. Neutral dominoes (.) can be affected by both sides. If both sides exert equal force, the domino remains upright.
 class Solution {
 public:
     string pushDominoes(string dominoes) {
